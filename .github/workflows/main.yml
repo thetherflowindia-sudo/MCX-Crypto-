@@ -36,7 +36,7 @@ jobs:
 
       - name: Extract wallet source
         run: |
-          ZIP_FILE="MCX_Crypto.zip"
+          ZIP_FILE="MCX_CRYPTO.zip"
           test -f "$ZIP_FILE" || {
             echo "Wallet ZIP not found"
             ls -la
