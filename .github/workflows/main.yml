@@ -36,7 +36,7 @@ jobs:
 
       - name: Extract wallet source
         run: |
-          ZIP_FILE="MCX_Crypto_Wallet_PIN_Biometric_Security_Source.zip"
+          ZIP_FILE="MCX_Crypto_Wallet_PIN_Biometric_JVM17_Fix_Source.zip"
           test -f "$ZIP_FILE" || {
             echo "Wallet ZIP not found"
             ls -la
