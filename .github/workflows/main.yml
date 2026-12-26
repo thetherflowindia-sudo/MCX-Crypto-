@@ -25,7 +25,9 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -35,11 +37,11 @@ jobs:
       - name: Extract wallet source
         run: |
           ZIP_FILE="MCX_Crypto_Wallet_PIN_Biometric_Security_Source.zip"
-          if [ ! -f "$ZIP_FILE" ]; then
-            echo "Wallet source ZIP not found: $ZIP_FILE"
+          test -f "$ZIP_FILE" || {
+            echo "Wallet ZIP not found"
             ls -la
             exit 1
-          fi
+          }
           unzip -q "$ZIP_FILE" -d extracted
           test -f extracted/MCXCryptoWallet/app/build.gradle
 
